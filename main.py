@@ -1,5 +1,5 @@
 import tkinter as tk
-import threading
+import random
 
 def init_gui():
     window = tk.Tk()
@@ -18,18 +18,45 @@ def init_frames(window):
     bg_lbl.pack(fill=tk.BOTH)
     return main_frame
 
-def generate_key():
-    key = 'test'
-
+def key_block(n):
     '''
     Назначить весовые коэффициенты символам, генерировать с учётом, 
     чтобы среднее значение суммы из одного блока попало в интервал. 
     Пример: пусть A=1, B=2,… 
     Пусть интервал – 10…15 -> YAND-NZCQ-WGIK -> Средние значения: 11-15-12
     '''
+    symbols = [chr(i) for i in range(65, 90)]
+    values = list(range(1,27))
+    block = ''
+    block_values = []
 
-    return key
+    while len(block) < n:
+        char = random.choice(symbols)
+        block_values.append(values[symbols.index(char)])
+        block += char
+        if len(block) == n: 
+            block_values_medium = sum(block_values) / len(block_values)
+            in_range = 10 <= block_values_medium <= 15
+            if in_range:
+                print(block_values)
+                print(block_values_medium)
+                block += '-'
+                return block
+            else:
+                block = ''
+                block_values.clear()
 
+def generate_key():
+    '''
+    XXXXX-XXXX-XXXX
+    '''
+    key = ''
+
+    key += key_block(5)
+    key += key_block(4)
+    key += key_block(4)
+
+    return key[:-1] # remove last '-'
 
 
 w = 800
