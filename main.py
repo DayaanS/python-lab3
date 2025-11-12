@@ -9,21 +9,22 @@ def key_block(n):
     Пример: пусть A=1, B=2,… 
     Пусть интервал 10…15 -> YAND-NZCQ-WGIK -> Средние значения: 11-15-12
     '''
-    symbols = [chr(i) for i in range(65, 90)]
+    symbols = [chr(c) for c in range(65, 90)]
     values = list(range(1,27))
     block_text = ''
 
     while block_text == '':
         block = random.sample(symbols, n)
-        block_values = [values[symbols.index(char)] for char in block]
+        block_values = [values[symbols.index(c)] for c in block]
         block_values_medium = sum(block_values) / n
         if 10 <= block_values_medium <= 15:
+            print(f'{block_values} | {block_values_medium}') #for checking results
             block_text = ''.join(block)
             return block_text
         
 
 def generate_key(key_lbl):
-    # XXXXX-XXXX-XXXX
+    # format: XXXXX-XXXX-XXXX
     key_text = f'{key_block(5)}-{key_block(4)}-{key_block(4)}'
     key_lbl.configure(text = key_text) 
 
