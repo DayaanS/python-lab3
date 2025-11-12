@@ -46,7 +46,7 @@ def key_block(n):
                 block = ''
                 block_values.clear()
 
-def generate_key():
+def key():
     '''
     XXXXX-XXXX-XXXX
     '''
@@ -57,6 +57,10 @@ def generate_key():
     key += key_block(4)
 
     return key[:-1] # remove last '-'
+
+def generate_key():
+    key_text = key()
+    key_lbl.configure(text = key_text)
 
 
 w = 800
@@ -78,16 +82,17 @@ bg_img = tk.PhotoImage(file='bg.png')
 bg_canvas.create_image(0, 0, image = bg_img, anchor = "nw")
 bg_canvas.place(x=0, y=0, relwidth=1, relheight=1)
 
+# Key generator 
+
 key_frame = tk.Frame(bg_canvas)
 key_frame.pack(padx=50, fill=tk.X, expand=True)
 
-key_text = generate_key()
-key_lbl = tk.Label(key_frame, text= key_text, bg = 'black', fg='white',font=('Times New Roman', 18))
+key_lbl = tk.Label(key_frame, text= 'Press the button to generate key', bg = 'black', fg='white',font=('Times New Roman', 18))
 key_lbl.pack(fill=tk.X,expand=True, side=tk.LEFT)
 
 
 
-gen_btn = tk.Button(key_frame, text= 'Generate Key',font=('Times New Roman', 12))
+gen_btn = tk.Button(key_frame, text= 'Generate Key',font=('Times New Roman', 12), command=generate_key)
 gen_btn.pack(side=tk.LEFT)
 
 
