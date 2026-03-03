@@ -18,7 +18,7 @@ def key_block(n):
         block_values = [values[symbols.index(c)] for c in block]
         block_values_medium = sum(block_values) / n
         if 10 <= block_values_medium <= 15:
-            print(f'{block_values} | {block_values_medium}') #for checking results
+            print(f'{block_values}    {block_values_medium}') #for checking results
             block_text = ''.join(block)
             return block_text
         
@@ -44,7 +44,10 @@ def init_gui():
     frame.place(relx=0.5, rely=0.5, anchor='center')
 
     # display key
-    key_lbl = tk.Label(frame, text= 'Press the button to generate key', width=30, bg = 'black', fg='white',font=('Times New Roman', 18,))
+    key_lbl = tk.Label(frame, 
+                       text= 'Press the button to generate key', 
+                       width=30, bg = 'black', fg='white',
+                       font=('Times New Roman', 18,))
     key_lbl.pack(side=tk.LEFT)
 
     # button
